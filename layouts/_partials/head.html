@@ -1,4 +1,6 @@
 <meta charset="UTF-8">
+    {{- /* Total width of the grid columns and gap of .main in main.css. Keeps 100vh correct on phones. */}}
+    <meta name="viewport" content="width=1373">
     <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
     {{ partial "meta.html" . | chomp }}
     {{- with resources.Get "css/main.css" | fingerprint }}
