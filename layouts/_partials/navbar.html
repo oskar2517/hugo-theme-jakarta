@@ -1,0 +1,26 @@
+{{- /* Uses menus.main if configured, otherwise all top-level pages and sections. */ -}}
+{{- $page := . -}}
+{{- $items := slice -}}
+{{- with site.Menus.main -}}
+    {{- range . -}}
+        {{- $active := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) -}}
+        {{- $items = $items | append (dict "name" .Name "url" .URL "active" $active) -}}
+    {{- end -}}
+{{- else -}}
+    {{- with where site.Home.Pages "Params.navbar" "ne" false -}}
+        {{- $items = $items | append (dict "name" site.Home.LinkTitle "url" site.Home.RelPermalink "active" $page.IsHome) -}}
+        {{- range . -}}
+            {{- $active := or (eq $page .) (.IsAncestor $page) -}}
+            {{- $items = $items | append (dict "name" .LinkTitle "url" .RelPermalink "active" $active) -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- with $items -}}
+<nav class="navbar">
+                <ul>
+                    {{- range . }}
+                    <li><a{{ if .active }} class="active"{{ end }} href="{{ .url }}">{{ .name }}</a></li>
+                    {{- end }}
+                </ul>
+            </nav>
+{{- end -}}

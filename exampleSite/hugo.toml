@@ -1,0 +1,32 @@
+baseURL = 'https://example.org/'
+title = 'Jakarta'
+copyright = 'Copyright © 2026 - Oskar2517'
+theme = 'hugo-theme-jakarta'
+themesDir = '../..'
+disableKinds = ['taxonomy', 'term']
+
+# Allows the theme's HTML elements (button, block, captioned table, ...) in Markdown.
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  logo = 'img/logo-small.png'
+  banner = 'Jakarta is a classic theme for Hugo.'
+
+  # Link groups in the left sidebar. The navigation bar is generated from content/.
+  [[params.sidebar]]
+    title = 'Social Media'
+    links = [
+      { name = 'Twitter', url = '#' },
+      { name = 'YouTube', url = '#' },
+      { name = 'Discord', url = '#' },
+    ]
+
+  [[params.sidebar]]
+    title = 'Legal'
+    links = [
+      { name = 'Address', url = '#' },
+      { name = 'Terms of Service', url = '#' },
+      { name = 'Privacy Policy', url = '#' },
+      { name = 'License', url = '#' },
+    ]

@@ -1,0 +1,28 @@
+<div class="side-bar">
+            <a class="logo" href="{{ site.Home.RelPermalink }}">
+                <img src="{{ site.Params.logo | default "img/logo-small.png" | strings.TrimPrefix "/" | relURL }}" alt="{{ site.Title }}">
+            </a>
+            {{- with site.Params.banner }}
+
+            <div class="banner">
+                {{ . }}
+            </div>
+            {{- end }}
+            {{- range site.Params.sidebar }}
+
+            <div class="link-category">
+                <h3>{{ .title }}</h3>
+
+                <ul>
+                    {{- range .links }}
+                    {{- $url := .url }}
+                    {{- /* Keep "/path/" links working when the site lives in a subdirectory. */}}
+                    {{- if not (strings.HasPrefix $url "#") }}
+                    {{- $url = $url | strings.TrimPrefix "/" | relURL }}
+                    {{- end }}
+                    <li><a href="{{ $url }}">{{ .name }}</a></li>
+                    {{- end }}
+                </ul>
+            </div>
+            {{- end }}
+        </div>
