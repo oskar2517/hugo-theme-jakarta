@@ -60,7 +60,7 @@ Text with **bold**, *italic*, ~~deleted~~ and `inline code`.
 
 <figure>
     <img src="axolotl.jpg" alt="Axolotl">
-    <figcaption>Photo by LaDameBucolique on Pixabay</figcaption>
+    <figcaption>Photo by LaDameBucolique on <a href="https://pixabay.com/photos/axolotl-leucistique-male-ambystoma-2193331/">Pixabay</a></figcaption>
 </figure>
 
 ### Table in Block
