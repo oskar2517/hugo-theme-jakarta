@@ -1,0 +1,11 @@
+{{- /* Bullet list of the given pages. Sections contain a nested list of their own pages.
+     Pages with "build.render: never" have no URL and are shown as plain text. */ -}}
+{{- with . -}}
+<ul>
+    {{- range . }}
+    <li>{{ if .RelPermalink }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ else }}{{ .LinkTitle }}{{ end }}
+        {{- if .IsSection }}{{ partial "page-list.html" .Pages }}{{ end -}}
+    </li>
+    {{- end }}
+</ul>
+{{- end -}}

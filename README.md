@@ -73,6 +73,20 @@ To define the navigation bar by hand instead, configure `menus.main`. It then re
   weight = 10
 ```
 
+Pages inside a section, such as `documentation/getting-started.md`, start with a bullet list of breadcrumbs leading from
+Home to the current page.
+
+To use a folder only as a heading, without a page of its own, add this to its `_index.md`. It is then shown as plain text
+in lists and breadcrumbs, and the pages inside it work as usual:
+
+```yaml
+---
+title: Further Reading
+build:
+  render: never
+---
+```
+
 ### Sidebar links
 
 The sidebar is independent of the navigation. Add as many groups as you like:

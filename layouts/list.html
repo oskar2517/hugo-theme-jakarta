@@ -1,13 +1,10 @@
 {{ define "main" }}
+
+{{ partial "breadcrumbs.html" . }}
+
 <h1>{{ .Title }}</h1>
 
 {{ .Content }}
-{{- with .Pages }}
 
-<ul>
-    {{- range . }}
-    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-    {{- end }}
-</ul>
-{{- end }}
+{{ partial "page-list.html" .Pages }}
 {{ end }}

@@ -222,6 +222,26 @@ footer {
     padding: 0 10px 10px 0;
 }
 
+.crumb-nav {
+    margin-top: 10px;
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        list-style-type: none;
+        margin: 0;
+    }
+
+    li:not(:last-child)::after {
+        display: inline-block;
+        color: black;
+        content: ">";
+        font-size: 80%;
+        font-weight: bold;
+        padding: 0 3px;
+    }
+}
+
 /* General styles */
 
 a:visited,
