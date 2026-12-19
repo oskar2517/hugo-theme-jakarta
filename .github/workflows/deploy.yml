@@ -1,0 +1,69 @@
+name: Deploy example site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Let a running deployment finish, skip outdated queued ones.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    env:
+      HUGO_VERSION: 0.172.4
+    steps:
+      - name: Check out theme
+        uses: actions/checkout@v7
+        with:
+          # The example site finds the theme by this folder name.
+          path: hugo-theme-jakarta
+
+      - name: Install Hugo
+        run: |
+          file="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          url="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$url/$file"
+          curl -fsSL "$url/hugo_${HUGO_VERSION}_checksums.txt" | grep "  $file\$" | sha256sum --check
+          mkdir hugo-bin
+          tar -xzf "$file" -C hugo-bin hugo
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build example site
+        working-directory: hugo-theme-jakarta/exampleSite
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: hugo --minify --baseURL "$BASE_URL" --destination "$RUNNER_TEMP/public"
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
