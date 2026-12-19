@@ -2,6 +2,12 @@
 
 A classic Hugo theme with a fixed left sidebar and a tab-style navigation bar. Requires Hugo 0.146.0 or newer.
 
+## Preview
+
+A live preview of an example site can be found [here](https://oskar2517.github.io/hugo-theme-jakarta/).
+
+<a href="gh_assets/screenshot.png"><img height="500px" src="gh_assets/screenshot.png"></a>
+
 ## Installation
 
 ```sh
