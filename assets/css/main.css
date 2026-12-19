@@ -216,6 +216,13 @@ body {
         &:hover {
             background: #306A96;
         }
+
+        &:active {
+            border-bottom-color: #7292AB;
+            border-right-color: #7292AB;
+            border-left-color:  #133147;
+            border-top-color: #133147;
+        }
     }
 
 }
