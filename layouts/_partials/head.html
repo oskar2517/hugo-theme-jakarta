@@ -1,8 +1,6 @@
 <meta charset="UTF-8">
     <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
-    {{- with .Description }}
-    <meta name="description" content="{{ . }}">
-    {{- end }}
+    {{ partial "meta.html" . | chomp }}
     {{- with resources.Get "css/main.css" | fingerprint }}
 
     <link href="{{ .RelPermalink }}" rel="stylesheet">

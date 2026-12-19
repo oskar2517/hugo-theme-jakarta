@@ -30,14 +30,16 @@ hugo server
 
 See [`exampleSite/hugo.toml`](exampleSite/hugo.toml) for a complete configuration.
 
-| Setting          | Purpose                                                                     |
-| ---------------- | --------------------------------------------------------------------------- |
-| `title`          | Site title, used in the page title and as the logo's alt text               |
-| `copyright`      | Footer text                                                                 |
-| `params.logo`    | Logo path, relative to `static/`. Defaults to `img/logo-small.png`          |
-| `params.banner`  | Text below the logo                                                         |
-| `params.sidebar` | Link groups in the left sidebar                                             |
-| `menus.main`     | Optional, replaces the generated navigation bar                             |
+| Setting              | Purpose                                                            |
+| -------------------- | ------------------------------------------------------------------ |
+| `title`              | Site title, used in the page title and as the logo's alt text      |
+| `copyright`          | Footer text                                                        |
+| `params.description` | Default description for search engines and shared links            |
+| `params.logo`        | Logo path, relative to `static/`. Defaults to `img/logo-small.png` |
+| `params.banner`      | Text below the logo                                                |
+| `params.sidebar`     | Link groups in the left sidebar                                    |
+| `menus.main`         | Optional, replaces the generated navigation bar                    |
+| `params.images`      | Optional, default preview image for shared links                   |
 
 The banner, sidebar groups and footer are left out when they are not configured.
 
@@ -99,6 +101,22 @@ The sidebar is independent of the navigation. Add as many groups as you like:
     { name = 'License', url = 'https://example.org/license' },
   ]
 ```
+
+### Meta tags
+
+Every page gets a description, a canonical URL, and Open Graph and Twitter tags for link previews. Both of these are
+optional:
+
+```yaml
+---
+title: Features
+description: What Jakarta can do. # otherwise the start of the content
+images: [preview.jpg]             # otherwise params.images, then the logo
+---
+```
+
+Images can be page resources, paths relative to `static/`, or full URLs. Set `baseURL` to the site's real address, since
+these tags need absolute URLs.
 
 ## Content
 

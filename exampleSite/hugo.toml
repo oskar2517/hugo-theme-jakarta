@@ -10,6 +10,7 @@ disableKinds = ['taxonomy', 'term']
   unsafe = true
 
 [params]
+  description = 'A classic theme for the static site generator Hugo.'
   logo = 'img/logo-small.png'
   banner = 'Jakarta is a classic theme for Hugo.'
 
