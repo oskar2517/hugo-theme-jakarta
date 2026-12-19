@@ -6,18 +6,18 @@
 
 .main {
     display: grid;
-    grid-template-columns: 200px 700px;
-    column-gap: 15px;
+    grid-template-columns: 300px 1050px;
+    column-gap: 22.5px;
     min-height: 100vh;
     background-color: #97AEC0;
     font-family: Tahoma, Arial, sans-serif;
-    font-size: 12px;
+    font-size: 18px;
 }
 
 .side-bar {
     background-color: #7292AB;
-    box-shadow: 2px 0 7px 3px rgba(80, 112, 137, 1);
-    padding: 10px;
+    box-shadow: 3px 0 10.5px 4.5px rgba(80, 112, 137, 1);
+    padding: 15px;
 
     .logo {
         display: block;
@@ -31,10 +31,10 @@
 
     .banner {
         background-color: #225378;
-        border: #CCC solid 1px;
+        border: #CCC solid 1.5px;
         color: #EAEEE0;
-        font-size: 16px;
-        padding: 10px;
+        font-size: 24px;
+        padding: 15px;
         font-style: italic;
     }
 
@@ -42,15 +42,15 @@
         color: white;
 
         h3 {
-            font-size: 14px;
-            margin: 15px 0 10px 0;
+            font-size: 21px;
+            margin: 22.5px 0 15px 0;
         }
 
         ul {
-            padding-left: 20px;
+            padding-left: 30px;
             display: flex;
             flex-direction: column;
-            row-gap: 4px;
+            row-gap: 6px;
         }
 
         a:visited,
@@ -69,24 +69,24 @@
 .content-wrapper {
     display: flex;
     flex-direction: column;
-    row-gap: 10px;
+    row-gap: 15px;
 }
 
 .navbar {
-    padding: 15px 0 0 0;
+    padding: 22.5px 0 0 0;
 
     ul {
         display: flex;
         list-style-type: none;
 
         li a {
-            padding: 5px 12px;
+            padding: 7.5px 18px;
             color: #225378;
             font-weight: bold;
             text-decoration: none !important;
             float: left;
             background: #ABBECC;
-            border: 1px solid #4F7692;
+            border: 1.5px solid #4F7692;
             cursor: pointer;
 
             &:hover,
@@ -99,16 +99,16 @@
 }
 
 .content {
-    padding: 15px;
+    padding: 22.5px;
     background-color: #ABBECC;
-    border: 1px solid #4F7692;
+    border: 1.5px solid #4F7692;
     height: max-content;
-    background: linear-gradient(to bottom, #4F7692, #ABBECC 20px);
+    background: linear-gradient(to bottom, #4F7692, #ABBECC 30px);
 
     h1 {
-        font-size: 24px;
+        font-size: 36px;
         color: white;
-        margin: 15px 0 25px 0;
+        margin: 22.5px 0 37.5px 0;
     }
 
     h2,
@@ -129,33 +129,33 @@
     }
 
     p {
-        margin: 10px 0;
+        margin: 15px 0;
     }
 
     .block {
         background-color: #97ACBB;
-        border: 1px solid #4F7692;
-        padding: 8px 10px;
-        margin: 6px;
+        border: 1.5px solid #4F7692;
+        padding: 12px 15px;
+        margin: 9px;
     }
 
     hr {
         border-color: #4F7692;
-        margin: 10px 5px;
+        margin: 15px 7.5px;
     }
 
     blockquote,
     q {
         quotes: none;
         display: block;
-        border-left: 5px solid #4F7692;
-        padding-left: 5px;
+        border-left: 7.5px solid #4F7692;
+        padding-left: 7.5px;
         font-style: italic;
     }
 
     ul,
     ol {
-        margin: 10px 0 10px 15px;
+        margin: 15px 0 15px 22.5px;
 
         ul,
         ol {
@@ -164,7 +164,7 @@
     }
 
     table {
-        border: 1px solid #4F7692;
+        border: 1.5px solid #4F7692;
         border-spacing: 0;
         border-collapse: collapse;
 
@@ -175,9 +175,9 @@
         caption {
             background-color: #225378;
             color: #EAEEE0;
-            border: 1px solid #4F7692;
-            padding: 4px 6px;
-            margin-bottom: 5px;
+            border: 1.5px solid #4F7692;
+            padding: 6px 9px;
+            margin-bottom: 7.5px;
             font-weight: bold;
             text-align: left;
         }
@@ -191,24 +191,24 @@
 
         th,
         td {
-            padding: 5px 7px;
-            border: 1px solid #4F7692;
+            padding: 7.5px 10.5px;
+            border: 1.5px solid #4F7692;
         }
     }
 
 
     .button {
         display: inline-block;
-        font-size: 12px;
+        font-size: 18px;
         font-weight: bold;
         color: white !important;
         text-decoration: none !important;
         background: #225378;
-        border-top: 2px solid #7292AB;
-        border-left: 2px solid #7292AB;
-        border-right: 2px solid #133147;
-        border-bottom: 2px solid #133147;
-        padding: 5px 12px;
+        border-top: 3px solid #7292AB;
+        border-left: 3px solid #7292AB;
+        border-right: 3px solid #133147;
+        border-bottom: 3px solid #133147;
+        padding: 7.5px 18px;
         cursor: pointer;
 
         &:hover {
@@ -220,11 +220,11 @@
 
 footer {
     text-align: right;
-    padding: 0 10px 10px 0;
+    padding: 0 15px 15px 0;
 }
 
 .crumb-nav {
-    margin-top: 10px;
+    margin-top: 15px;
 
     ul {
         display: flex;
@@ -239,7 +239,7 @@ footer {
         content: ">";
         font-size: 80%;
         font-weight: bold;
-        padding: 0 3px;
+        padding: 0 4.5px;
     }
 }
 
