@@ -2,7 +2,7 @@
 title: Home
 ---
 
-Jakarta is a classic theme for the static site generator [Hugo](https://gohugo.io/).
+Jakarta is a classic theme for the static site generator [Hugo](https://gohugo.io/). Source code and installation instructions can be found [on GitHub](https://github.com/oskar2517/hugo-theme-jakarta).
 
 <q>
     "If a program can't rewrite its own code", <br>
