@@ -1,0 +1,16 @@
+{{ define "main" }}
+
+{{ partial "breadcrumbs.html" . }}
+
+<h1>{{ .Title }}</h1>
+
+{{ .Content }}
+{{- with .RegularPagesRecursive.ByDate.Reverse }}
+
+<div class="post-list">
+    {{- range . }}
+    {{ partial "post-preview.html" . }}
+    {{- end }}
+</div>
+{{- end }}
+{{ end }}

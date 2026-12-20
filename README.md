@@ -118,6 +118,21 @@ images: [preview.jpg]             # otherwise params.images, then the logo
 Images can be page resources, paths relative to `static/`, or full URLs. Set `baseURL` to the site's real address, since
 these tags need absolute URLs.
 
+### Blog
+
+The section `content/blog/` lists its posts with title, date, preview image and description. Posts are sorted newest first.
+
+```yaml
+---
+title: Hello World
+date: 2026-12-19
+description: My first post. # optional, otherwise the beginning of the post
+images: [preview.jpg]       # optional, the first one is the preview image
+---
+```
+
+To use this list for a section with another name, add `type: blog` to its `_index.md`.
+
 ## Content
 
 Regular Markdown is styled out of the box. Buttons, blocks, captioned tables, full-width tables and `<q>` quotes are

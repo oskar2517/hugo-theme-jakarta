@@ -266,3 +266,26 @@ a {
         text-decoration: underline;
     }
 }
+
+.post-preview {
+    display: flex;
+    column-gap: 10px;
+    margin-bottom: 20px;
+
+    &:last-of-type {
+        margin-bottom: 0;
+    }
+
+    .post-image img {
+        width: 200px;
+        max-width: unset;
+    }
+
+    .post-date {
+        font-style: italic;
+    }
+
+    .post-title {
+        padding: 0 0 0.2em 0;
+    }
+}

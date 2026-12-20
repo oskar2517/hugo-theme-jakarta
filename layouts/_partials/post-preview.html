@@ -1,0 +1,35 @@
+{{- /* Preview of a blog post. The image is the first entry of "images" in the front matter and is optional. */ -}}
+{{- $image := "" -}}
+{{- with .Params.images -}}
+    {{- $image = index . 0 -}}
+{{- end -}}
+{{- if $image -}}
+    {{- with .Resources.Get $image -}}
+        {{- $image = .RelPermalink -}}
+    {{- else -}}
+        {{- $image = $image | strings.TrimPrefix "/" | relURL -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* Front matter description, otherwise the beginning of the post. */ -}}
+{{- $description := .Description | default (.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 200) -}}
+
+<article class="post-preview">
+        {{- with $image }}
+        <a class="post-image" href="{{ $.RelPermalink }}">
+            <img src="{{ . }}" alt="">
+        </a>
+        {{- end }}
+
+        <div class="post-details">
+            <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+            {{- if not .Date.IsZero }}
+
+            <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+            {{- end }}
+            {{- with $description }}
+
+            <p class="post-description">{{ . }}</p>
+            {{- end }}
+        </div>
+    </article>
