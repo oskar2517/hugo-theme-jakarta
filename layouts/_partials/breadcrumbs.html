@@ -1,8 +1,8 @@
-{{- /* Path from Home to the current page. Left out on Home and top-level pages. */ -}}
+{{- /* Path from the top-level section to the current page, without Home. Left out on Home and top-level pages. */ -}}
 {{- if gt (len .Ancestors) 1 -}}
 <nav class="crumb-nav">
     <ul>
-        {{- range .Ancestors.Reverse }}
+        {{- range after 1 .Ancestors.Reverse }}
         <li>{{ if .RelPermalink }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ else }}{{ .LinkTitle }}{{ end }}</li>
         {{- end }}
         <li>{{ .LinkTitle }}</li>
