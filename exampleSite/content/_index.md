@@ -30,6 +30,13 @@ Jakarta is a classic theme for the static site generator [Hugo](https://gohugo.i
   - You
     - Up
 
+```js
+function angleDiff(a, b) {
+    const d = Math.abs(a - b) % (2 * Math.PI);
+    return d > Math.PI ? 2 * Math.PI - d : d;
+}
+```
+
 <table>
     <caption>#1 Employee</caption>
     <tbody>

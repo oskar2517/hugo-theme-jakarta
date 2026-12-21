@@ -9,6 +9,10 @@ disableKinds = ['taxonomy', 'term']
 [markup.goldmark.renderer]
   unsafe = true
 
+# Colors for code blocks. All styles: https://xyproto.github.io/splash/docs/
+[markup.highlight]
+  style = 'modus-operandi'
+
 [params]
   description = 'A classic theme for the static site generator Hugo.'
   logo = 'img/logo-small.png'

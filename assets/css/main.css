@@ -135,8 +135,9 @@ body {
         margin: 15px 0;
     }
 
+    pre:has(code),
     .block {
-        background-color: #97ACBB;
+        background-color: #97ACBB !important;
         border: 1px solid #4F7692;
         padding: 12px 15px;
         margin: 9px;
