@@ -48,6 +48,18 @@ Jakarta is a classic theme for the static site generator [Hugo](https://gohugo.i
     </tbody>
 </table>
 
+<p>
+    <input type="text" placeholder="Text input">
+</p>
+
+<p>
+    <select>
+        <option>Option 1</option>
+        <option>Option 2</option>
+        <option>Option 3</option>
+    </select>
+</p>
+
 Text with **bold**, *italic*, ~~deleted~~ and `inline code`.
 
 <a class="button" href="#">Download now</a>

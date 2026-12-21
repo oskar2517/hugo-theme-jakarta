@@ -199,6 +199,16 @@ body {
         }
     }
 
+    textarea,
+    select,
+    input {
+        font-family: Tahoma, Arial, sans-serif;
+        font-size: 18px;
+        background: #D7E4EE;
+        border: 1px solid #4F7692;
+        color: black;
+        padding: 5px 8px;
+    }
 
     .button {
         display: inline-block;
@@ -221,7 +231,7 @@ body {
         &:active {
             border-bottom-color: #7292AB;
             border-right-color: #7292AB;
-            border-left-color:  #133147;
+            border-left-color: #133147;
             border-top-color: #133147;
         }
     }
