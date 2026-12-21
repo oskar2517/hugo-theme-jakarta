@@ -201,7 +201,10 @@ body {
 
     textarea,
     select,
-    input {
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="number"] {
         font-family: Tahoma, Arial, sans-serif;
         font-size: 18px;
         background: #D7E4EE;
