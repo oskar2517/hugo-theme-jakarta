@@ -33,7 +33,7 @@ See [`exampleSite/hugo.toml`](exampleSite/hugo.toml) for a complete configuratio
 | Setting              | Purpose                                                            |
 | -------------------- | ------------------------------------------------------------------ |
 | `title`              | Site title, used in the page title and as the logo's alt text      |
-| `copyright`          | Footer text                                                        |
+| `copyright`          | Footer text, next to a link to the RSS feed                        |
 | `params.description` | Default description for search engines and shared links            |
 | `params.logo`        | Logo path, relative to `static/`. Defaults to `img/logo-small.png` |
 | `params.banner`      | Text below the logo                                                |
@@ -41,7 +41,8 @@ See [`exampleSite/hugo.toml`](exampleSite/hugo.toml) for a complete configuratio
 | `menus.main`         | Optional, replaces the generated navigation bar                    |
 | `params.images`      | Optional, default preview image for shared links                   |
 
-The banner, sidebar groups and footer are left out when they are not configured.
+The banner, sidebar groups and copyright are left out when they are not configured. The RSS link is left out when the
+site has no RSS feed, for example with `disableKinds = ['rss']`.
 
 ### Navigation
 

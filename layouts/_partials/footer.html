@@ -1,3 +1,9 @@
-{{- with site.Copyright -}}
-<footer>{{ . }}</footer>
+{{- /* Copyright and a link to the site's RSS feed. Each part is left out when it is not configured. */ -}}
+{{- $rss := site.Home.OutputFormats.Get "rss" -}}
+{{- if or site.Copyright $rss -}}
+<footer>
+                {{- with site.Copyright }}{{ . }}{{ end }}
+                {{- if and site.Copyright $rss }} | {{ end }}
+                {{- with $rss }}<a href="{{ .RelPermalink }}">RSS</a>{{ end -}}
+            </footer>
 {{- end -}}
