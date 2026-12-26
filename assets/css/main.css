@@ -108,6 +108,10 @@ body {
     height: max-content;
     background: linear-gradient(to bottom, #4F7692, #ABBECC 30px);
 
+    .page-date {
+        font-style: italic;
+    }
+
     h1 {
         font-size: 36px;
         color: white;
